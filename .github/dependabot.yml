@@ -1,6 +1,7 @@
 version: 2
 
 updates:
+  # Go module dependencies.
   - package-ecosystem: gomod
     directory: /
     schedule:
@@ -14,8 +15,12 @@ updates:
         patterns:
           - "*"
 
+  # GitHub Actions in .github/workflows. Actions are pinned to full commit
+  # SHAs (see the workflows themselves for why); this is what keeps those
+  # pins from going stale, and it rewrites both the SHA and the trailing
+  # "# vX" comment.
   - package-ecosystem: github-actions
-    directory: /
+    directory: /.github/workflows
     schedule:
       interval: weekly
       day: monday
@@ -26,6 +31,7 @@ updates:
         patterns:
           - "*"
 
+  # Base images in the Dockerfile.
   - package-ecosystem: docker
     directory: /
     schedule:
